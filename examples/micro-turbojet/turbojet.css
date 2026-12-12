@@ -1,0 +1,62 @@
+.mt-stage {
+  position: relative;
+  border-radius: 10px;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.mt-stage:focus-visible {
+  outline: 1px solid var(--anatomy-muted);
+  outline-offset: 6px;
+}
+.mt-stage > svg,
+.mt-stage > canvas {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.mt-gl,
+.mt-front {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+.mt-gl {
+  height: 100%;
+  mix-blend-mode: var(--mt-blend);
+}
+.iso {
+  --mt-blend: screen;
+}
+.iso[data-theme="light"] {
+  --mt-blend: normal;
+}
+.mt-flow .iso-line {
+  stroke-dasharray: 1.6 5.4;
+  stroke-width: 0.8;
+}
+/* The inside of the engine, seen through the cut, is darker metal: light theme only. */
+.iso[data-theme="light"] .mt-inside {
+  --anatomy-paper: #d6d6d1;
+  --anatomy-top: #e6e6e1;
+  --anatomy-shade-0: #b9b9b3;
+  --anatomy-shade-1: #c4c4be;
+  --anatomy-shade-2: #cfcfc9;
+  --anatomy-shade-3: #dadad4;
+  --anatomy-hi: #3a3a3e;
+  --anatomy-mid: #7e7e82;
+  --anatomy-lo: #9d9d9f;
+  --anatomy-faint: #b4b4b4;
+}
+.iso[data-theme="dark"] .mt-inside {
+  --anatomy-paper: #0e0e0e;
+  --anatomy-top: #161616;
+  --anatomy-shade-0: #090909;
+  --anatomy-shade-1: #0c0c0c;
+  --anatomy-shade-2: #0f0f0f;
+  --anatomy-shade-3: #121212;
+}
+/* Cut faces: the plane of the section, the lightest thing in the engine. */
+.iso[data-theme="light"] .mt-cut .iso-top { fill: #ffffff; }
+.iso[data-theme="dark"] .mt-cut .iso-top { fill: #262626; }
