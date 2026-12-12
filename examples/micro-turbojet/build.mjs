@@ -428,7 +428,8 @@ const body = k.plateHtml({
   caption,
   body: stage,
 });
-const page = k.pageHtml({ title: "Microturbina de 800 N", theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + glScript() + MODEL + LIVE, width: 980 }).replace('<html lang="en">', '<html lang="es">');
+const page = k.pageHtml({ title: "Microturbina de 800 N", theme: THEME, body: `<style>${CSS}</style>${body}`, script: kitScript() + glScript() + MODEL + LIVE, width: 980 }).replace('<html lang="en">', '<html lang="es">')
+  .replace("</title>", '</title><meta name="claude:search" content="Ilustración isométrica interactiva de un microturborreactor de 800 N cortado por la mitad sobre un banco de empuje. Al mover el puntero se abren gases: suben las revoluciones, el empuje, la temperatura de escape y el consumo, gira el compresor, arde la cámara de combustión y la aguja de la célula de carga marca los newtons. Diagrama técnico en corte de una turbina de aeromodelismo (jet engine cutaway, Brayton cycle).">');
 const name = THEME === "light" ? "micro-turbojet-light.html" : "micro-turbojet.html";
 writeFileSync(join(HERE, name), page);
 console.log("wrote", name, `${(page.length / 1024).toFixed(0)} KB`);
